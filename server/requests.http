@@ -1,0 +1,65 @@
+### Optional: use with the VS Code "REST Client" extension. Click "Send Request" above each line.
+@base = http://localhost:3000/api
+
+### List (newest first)
+GET {{base}}/transactions
+
+### Search + filters
+GET {{base}}/transactions?q=juan&status=PAID&term_id=3
+
+### One record
+GET {{base}}/transactions/1
+
+### Missing record -> 404
+GET {{base}}/transactions/99999
+
+### Lookups
+GET {{base}}/students
+
+###
+GET {{base}}/terms
+
+###
+GET {{base}}/purposes
+
+###
+GET {{base}}/cashiers
+
+###
+GET {{base}}/counters
+
+### Create PENDING -> 201
+POST {{base}}/transactions
+Content-Type: application/json
+
+{ "student_id": 16, "term_id": 3, "purpose_id": 2, "status": "PENDING", "transaction_date": "2026-11-28T09:30" }
+
+### Bad input -> 400 (everything missing)
+POST {{base}}/transactions
+Content-Type: application/json
+
+{ "status": "PAID" }
+
+### Duplicate (same student, term, purpose) -> 409
+POST {{base}}/transactions
+Content-Type: application/json
+
+{ "student_id": 1, "term_id": 3, "purpose_id": 1, "status": "PENDING", "transaction_date": "2026-11-28T09:30" }
+
+### Update PENDING -> PAID (creates receipt) -> 200
+PUT {{base}}/transactions/4
+Content-Type: application/json
+
+{ "student_id": 4, "term_id": 3, "purpose_id": 2, "status": "PAID", "cashier_id": 1, "counter_id": 1, "transaction_date": "2026-09-02T10:30" }
+
+### Edit a RELEASED record -> 409
+PUT {{base}}/transactions/3
+Content-Type: application/json
+
+{ "student_id": 3, "term_id": 3, "purpose_id": 1, "status": "PAID", "cashier_id": 1, "counter_id": 1, "transaction_date": "2026-09-02T10:00" }
+
+### Delete a PAID record -> 409
+DELETE {{base}}/transactions/1
+
+### Delete a PENDING record -> 204
+DELETE {{base}}/transactions/7
