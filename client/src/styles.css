@@ -805,4 +805,27 @@ main:focus {
   .table-wrap .actions button {
     width: 100%;
   }
+
+
+  /* Mobile transaction detail layout */
+  .detail-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .detail-list > div {
+    min-width: 0;
+  }
+
+  .detail-list dt,
+  .detail-list dd {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-list dd {
+    margin-top: 3px;
+  }
+
 }
