@@ -807,30 +807,32 @@ main:focus {
   }
 
 
-   /* Mobile transaction detail layout */
-  .detail-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    width: 100%;
-    gap: 12px;
-    margin: 0;
-  }
+ /* Mobile transaction detail layout */
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 14px;
+}
 
-  .detail-list > div {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
+.detail-list > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 32%) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
 
-  .detail-list dt,
-  .detail-list dd {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
+.detail-list dt {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
 
-  .detail-list dd {
-    margin: 3px 0 0;
-  }
+.detail-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
