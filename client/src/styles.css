@@ -807,25 +807,30 @@ main:focus {
   }
 
 
-  /* Mobile transaction detail layout */
+   /* Mobile transaction detail layout */
   .detail-list {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
     gap: 12px;
+    margin: 0;
   }
 
   .detail-list > div {
+    display: block;
+    width: 100%;
     min-width: 0;
   }
 
   .detail-list dt,
   .detail-list dd {
+    display: block;
     width: 100%;
     min-width: 0;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   .detail-list dd {
-    margin-top: 3px;
+    margin: 3px 0 0;
   }
-
-}
