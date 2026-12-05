@@ -317,3 +317,85 @@ td, dd, .sub, .crumbs, .brand strong { overflow-wrap: break-word; }
   .dlg .btns .btn, .dlg .btns button { flex: 1 1 100%; }
   .form-actions .btn, .form-actions button { flex: 1 1 100%; }
 }
+
+/* Compact transaction table */
+@media (min-width: 721px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .table-wrap table {
+    min-width: 900px;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    white-space: nowrap;
+    padding: 10px 8px;
+    font-size: 0.875rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .actions .btn,
+  .actions button {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+.actions .btn,
+.actions button {
+  width: auto;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  border-radius: 8px;
+}
+
+/* Global button hover effects */
+.btn,
+button {
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled),
+button:hover:not(:disabled) {
+  filter: brightness(0.90);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.btn:active:not(:disabled),
+button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:disabled,
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  button {
+    transition: none;
+  }
+
+  .btn:hover,
+  button:hover {
+    transform: none;
+  }
+}

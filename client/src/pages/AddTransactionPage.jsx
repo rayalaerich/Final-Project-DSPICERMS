@@ -13,6 +13,12 @@ export default function AddTransactionPage() {
   const toast = useToast();
   const { options, error, retry } = useFormOptions();
 
+const currentTerm = options?.terms.find(
+  (term) =>
+    term.semester === "1st Semester" &&
+    term.school_year === "2026-2027"
+);
+
   async function handleSubmit(payload) {
     const created = await createTransaction(payload);
     toast(`Payment ${created.transaction_reference} registered successfully.`);
@@ -32,14 +38,18 @@ export default function AddTransactionPage() {
           <TransactionForm
             initialValues={{
               student_id: "",
-              term_id: options.terms[0] ? String(options.terms[0].term_id) : "", // most recent term
+              term_id: currentTerm ? String(currentTerm.term_id) : "", // most recent term
               purpose_id: defaultPurposeId(options.purposes),
               status: "PENDING",
               cashier_id: "",
               counter_id: "",
               transaction_date: nowInputValue(),
             }}
-            options={{ ...options, purposes: purposesForForm(options.purposes, "") }}
+            options={{
+  ...options,
+  terms: currentTerm ? [currentTerm] : [],
+  purposes: purposesForForm(options.purposes, ""),
+}}
             canGoBackToPending
             submitLabel="Register payment"
             cancelTo="/"

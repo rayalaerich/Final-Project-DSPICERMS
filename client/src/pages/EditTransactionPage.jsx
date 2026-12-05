@@ -37,6 +37,18 @@ export default function EditTransactionPage() {
   if (transaction.loading || !form.options) return <LoadingState message="Loading the form…" />;
 
   const record = transaction.record;
+
+const currentTerm = form.options.terms.find(
+  (term) =>
+    term.semester === "1st Semester" &&
+    term.school_year === "2026-2027"
+);
+
+const availableTerms = form.options.terms.filter(
+  (term) =>
+    String(term.term_id) === String(record.term_id) ||
+    String(term.term_id) === String(currentTerm?.term_id)
+);
   if (record.status === "RELEASED") {
     return (
       <section className="card state">
@@ -56,7 +68,11 @@ export default function EditTransactionPage() {
         <h1>Edit payment {record.transaction_reference}</h1>
         <TransactionForm
           initialValues={recordToFormValues(record)}
-          options={{ ...form.options, purposes: purposesForForm(form.options.purposes, record.purpose_id) }}
+          options={{
+  ...form.options,
+  terms: availableTerms,
+  purposes: purposesForForm(form.options.purposes, record.purpose_id),
+}}
           canGoBackToPending={record.status === "PENDING"}
           submitLabel="Save changes"
           cancelTo={`/transactions/${record.transaction_id}`}
