@@ -224,4 +224,4 @@ If the frontend domain changes, update the backend `CLIENT_URL` to the new front
 ![Edit Transaction](screenshots/edit-transaction.png)
 
 ### Mobile Responsive View
-![Mobile View](screenshots/mobile-view.png)
+![Mobile View](screenshots/mobile-view.jpe)
