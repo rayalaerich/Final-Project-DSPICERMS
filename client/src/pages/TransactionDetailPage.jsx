@@ -75,6 +75,7 @@ export default function TransactionDetailPage() {
           <Detail label="Academic term" value={`${record.semester} · ${record.school_year}`} />
           <Detail label="Payment purpose" value={record.purpose_name} />
           <Detail label="Amount" value={formatPeso(record.amount)} />
+          <Detail label="Payment covers" value="Student sticker and Certificate of Enrollment (COE), released together" />
           <Detail label="Transaction date" value={formatDateTime(record.transaction_date)} />
           <Detail label="Cashier" value={orDash(record.cashier_name)} />
           <Detail label="Counter" value={record.counter_number ? `Counter ${record.counter_number}` : "—"} />
@@ -98,6 +99,7 @@ export default function TransactionDetailPage() {
           <h2>Document release</h2>
           <dl className="detail-list">
             <Detail label="Released" value={formatDateTime(record.release_date)} />
+            <Detail label="Documents released" value="Student sticker and Certificate of Enrollment (COE)" />
             <Detail label="Registrar" value={orDash(record.registrar_name)} />
             <Detail label="Registrar window" value={record.window_number ? `Window ${record.window_number}` : "—"} />
             <Detail label="School ID verified" value={orDash(record.school_id_verified)} />

@@ -4,7 +4,7 @@ import { updateTransaction } from "../api.js";
 import { ErrorState, LoadingState } from "../components/States.jsx";
 import { useToast } from "../components/Toast.jsx";
 import TransactionForm from "../components/TransactionForm.jsx";
-import { recordToFormValues } from "../format.js";
+import { purposesForForm, recordToFormValues } from "../format.js";
 import { useDocumentTitle, useFormOptions, useTransaction } from "../hooks.js";
 
 export default function EditTransactionPage() {
@@ -56,7 +56,7 @@ export default function EditTransactionPage() {
         <h1>Edit payment {record.transaction_reference}</h1>
         <TransactionForm
           initialValues={recordToFormValues(record)}
-          options={form.options}
+          options={{ ...form.options, purposes: purposesForForm(form.options.purposes, record.purpose_id) }}
           canGoBackToPending={record.status === "PENDING"}
           submitLabel="Save changes"
           cancelTo={`/transactions/${record.transaction_id}`}

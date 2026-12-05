@@ -4,7 +4,7 @@ import { createTransaction } from "../api.js";
 import { ErrorState, LoadingState } from "../components/States.jsx";
 import { useToast } from "../components/Toast.jsx";
 import TransactionForm from "../components/TransactionForm.jsx";
-import { nowInputValue } from "../format.js";
+import { defaultPurposeId, nowInputValue, purposesForForm } from "../format.js";
 import { useDocumentTitle, useFormOptions } from "../hooks.js";
 
 export default function AddTransactionPage() {
@@ -33,13 +33,13 @@ export default function AddTransactionPage() {
             initialValues={{
               student_id: "",
               term_id: options.terms[0] ? String(options.terms[0].term_id) : "", // most recent term
-              purpose_id: "",
+              purpose_id: defaultPurposeId(options.purposes),
               status: "PENDING",
               cashier_id: "",
               counter_id: "",
               transaction_date: nowInputValue(),
             }}
-            options={options}
+            options={{ ...options, purposes: purposesForForm(options.purposes, "") }}
             canGoBackToPending
             submitLabel="Register payment"
             cancelTo="/"

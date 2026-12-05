@@ -18,6 +18,25 @@ export function formatPeso(amount) {
   return Number(amount).toLocaleString("en-PH", { style: "currency", currency: "PHP" });
 }
 
+// Only the Student Sticker is paid (one payment of PHP 10.00). The Certificate of Enrollment (COE)
+// is not paid separately: it is released together with the sticker.
+export const PAYABLE_PURPOSE_NAME = "Student Sticker";
+
+// Purposes offered by the form. Older records keep the purpose they were saved with,
+// so that one is always included. If the sticker purpose is missing, every purpose is offered.
+export function purposesForForm(purposes, currentPurposeId) {
+  const offered = purposes.filter(
+    (p) => p.purpose_name === PAYABLE_PURPOSE_NAME || String(p.purpose_id) === String(currentPurposeId)
+  );
+  return offered.some((p) => p.purpose_name === PAYABLE_PURPOSE_NAME) ? offered : purposes;
+}
+
+// The purpose that is selected when a new payment is registered
+export function defaultPurposeId(purposes) {
+  const sticker = purposes.find((p) => p.purpose_name === PAYABLE_PURPOSE_NAME);
+  return sticker ? String(sticker.purpose_id) : "";
+}
+
 export const orDash = (value) => (value === null || value === undefined || value === "" ? "—" : value);
 
 const pad = (n) => String(n).padStart(2, "0");

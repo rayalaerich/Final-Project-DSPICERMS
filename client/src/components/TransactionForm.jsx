@@ -117,6 +117,10 @@ export default function TransactionForm({ initialValues, options, canGoBackToPen
         ))}
       </fieldset>
       <FieldError id="purpose_id-error" message={errors.purpose_id} />
+      <p className="hint">
+        Only the Student Sticker is paid (one payment of {formatPeso(10)}). The Certificate of Enrollment (COE) is not paid
+        separately. It is released together with the sticker.
+      </p>
 
       <fieldset className={errors.status ? "has-error" : ""} aria-describedby={errors.status ? "status-error" : undefined}>
         <legend>Status *</legend>
